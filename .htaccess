@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# API маршрутизация
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/([^/]+)/?([^/]*)/?$ api/index.php?endpoint=$1&id=$2 [QSA,L]
+
+# Защита от просмотра директорий
+Options -Indexes
+
+# Защита конфигурационных файлов
+<FilesMatch "\.(json|ini|log|sh)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

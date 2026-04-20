@@ -1,0 +1,11 @@
+{
+    "name": "project/manager",
+    "description": "Система управления проектами",
+    "require": {
+        "php": ">=7.4",
+        "phpoffice/phpspreadsheet": "^1.29"
+    },
+    "autoload": {
+        "classmap": ["config/", "api/"]
+    }
+}
